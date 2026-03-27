@@ -1,0 +1,29 @@
+services:
+
+  vault-dev:
+    image: hashicorp/vault:latest 
+    container_name: vault-dev
+    ports:
+      - "8200:8200"
+    volumes:
+      - ./vault-data/dev:/vault/file
+      - ./config/docker-dev.hcl:/vault/config/dev.hcl
+    environment:
+      VAULT_LOCAL_CONFIG: '{"ui": true}'
+    command: vault server -config=/vault/config/dev.hcl
+    cap_add:
+      - IPC_LOCK
+
+  vault-sandbox:
+    image: hashicorp/vault:latest
+    container_name: vault-sandbox
+    ports:
+      - "8201:8201"
+    volumes:
+      - ./vault-data/sandbox:/vault/file
+      - ./config/docker-sandbox.hcl:/vault/config/sandbox.hcl
+    environment:
+      VAULT_LOCAL_CONFIG: '{"ui": true}'
+    command: vault server -config=/vault/config/sandbox.hcl
+    cap_add:
+      - IPC_LOCK
